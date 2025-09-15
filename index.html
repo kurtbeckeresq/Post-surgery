@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post-Surgical & Recovery Concierge: Business Opportunity Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Soothing Neutrals (Slate, Beige, Muted Teal) -->
+    <!-- Application Structure Plan: The application is designed as a single-page, multi-section interactive dashboard. The structure avoids a linear report format in favor of thematic sections (Market, Clients, Services, Financials, Strategy) accessible via a sticky navigation bar. This allows a business owner to explore the information non-linearly, focusing on areas of interest. Key interactions include hover-to-reveal data on charts, clickable client segments that update a detailed profile card, and a dynamic revenue projection calculator. This structure was chosen to transform passive data consumption into an active business planning and exploration tool, making the complex information digestible and actionable. -->
+    <!-- Visualization & Content Choices: 
+        - Market Drivers: Report Info: Growing demand from elective/cosmetic/orthopedic surgeries. -> Goal: Inform. -> Viz: Donut Chart. -> Interaction: Hover for percentages. -> Justification: Quickly shows the composition of the primary market drivers. -> Library: Chart.js/Canvas.
+        - Target Clients: Report Info: Different patient profiles (cosmetic, orthopedic, affluent). -> Goal: Compare/Explore. -> Viz: Horizontal Bar Chart + Dynamic Text Area. -> Interaction: Click on a bar to update the "Client Profile" card with that segment's specific needs and motivations. -> Justification: Connects quantitative data (segment size) with qualitative insights. -> Library: Chart.js/Canvas & Vanilla JS.
+        - Revenue Potential: Report Info: Need to model financial upside. -> Goal: Model/Project. -> Viz: Dynamic Bar Chart + Range Slider. -> Interaction: User adjusts slider for "Clients per Month" to see real-time updates on revenue projections. -> Justification: Provides a powerful, hands-on tool for financial forecasting and scenario planning. -> Library: Chart.js/Canvas & Vanilla JS.
+        - Services & Strategy: Report Info: Core service offerings and success factors. -> Goal: Organize/Inform. -> Viz: Styled HTML/CSS cards in a grid layout. -> Interaction: Static, clear presentation. -> Justification: Best for presenting categorized, text-based information in a scannable and digestible format. -> Library: Tailwind CSS.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f7f4;
+            color: #334155;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .nav-link {
+            transition: color 0.3s, border-bottom-color 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link.active, .nav-link:hover {
+            color: #14B8A6; /* Teal-500 */
+            border-bottom-color: #14B8A6;
+        }
+        .metric-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-center items-center">
+            <div class="hidden md:flex items-center space-x-8 w-full justify-around">
+                <a href="#market" class="nav-link font-medium text-slate-600">Market</a>
+                <a href="#clients" class="nav-link font-medium text-slate-600">Clients</a>
+                <a href="#services" class="nav-link font-medium text-slate-600">Services</a>
+                <a href="#financials" class="nav-link font-medium text-slate-600">Financials</a>
+                <a href="#strategy" class="nav-link font-medium text-slate-600">Strategy</a>
+            </div>
+            <div class="md:hidden">
+                <select id="mobile-nav" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500">
+                    <option value="#market">Market</option>
+                    <option value="#clients">Clients</option>
+                    <option value="#services">Services</option>
+                    <option value="#financials">Financials</option>
+                    <option value="#strategy">Strategy</option>
+                </select>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-8 md:py-12">
+
+        <section id="overview" class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">The Post-Surgical Concierge Opportunity</h2>
+            <p class="max-w-3xl mx-auto text-lg text-slate-600">
+                This analysis explores the significant business upside for RN Concierge professionals in the specialized niche of post-surgical and recovery care. We will delve into market trends, target clientele, revenue models, and strategic factors for success in this growing high-value market.
+            </p>
+        </section>
+
+        <section id="market" class="mb-16 scroll-mt-24">
+            <div class="text-center mb-12">
+                <h3 class="text-2xl md:text-3xl font-bold text-slate-800">Market Deep Dive</h3>
+                <p class="max-w-2xl mx-auto text-slate-600 mt-2">The demand for personalized post-operative care is surging, driven by several key factors. This section provides an overview of the market size and the primary surgical procedures fueling this growth.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h4 class="text-xl font-semibold text-slate-700 mb-4 text-center">Key Market Metrics</h4>
+                    <div class="space-y-4">
+                        <div class="metric-card">
+                            <p class="text-3xl font-bold text-teal-600">15-20%</p>
+                            <p class="text-slate-500 font-medium">Projected Annual Growth in Concierge Health</p>
+                        </div>
+                        <div class="metric-card">
+                            <p class="text-3xl font-bold text-teal-600">$2,500 - $10,000+</p>
+                            <p class="text-slate-500 font-medium">Typical Revenue Per Client Engagement</p>
+                        </div>
+                        <div class="metric-card">
+                            <p class="text-3xl font-bold text-teal-600">>75%</p>
+                            <p class="text-slate-500 font-medium">Of Patients Seeking Enhanced Post-Op Comfort & Safety</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h4 class="text-xl font-semibold text-slate-700 mb-4 text-center">Primary Demand Drivers by Surgery Type</h4>
+                    <div class="chart-container">
+                        <canvas id="marketDriversChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="clients" class="mb-16 scroll-mt-24">
+            <div class="text-center mb-12">
+                <h3 class="text-2xl md:text-3xl font-bold text-slate-800">Understanding the Target Client</h3>
+                 <p class="max-w-2xl mx-auto text-slate-600 mt-2">Identifying and catering to specific client segments is crucial for success. While needs vary, the core desire for professional, discreet, and comfortable recovery is universal. Interact with the chart below to explore detailed profiles of each key demographic.</p>
+            </div>
+            <div class="grid lg:grid-cols-5 gap-8">
+                <div class="lg:col-span-3 bg-white p-6 rounded-xl shadow-lg">
+                    <h4 class="text-xl font-semibold text-slate-700 mb-4 text-center">Client Segments by Volume</h4>
+                    <div class="chart-container h-96 max-h-[450px]">
+                        <canvas id="clientSegmentsChart"></canvas>
+                    </div>
+                </div>
+                <div id="clientProfile" class="lg:col-span-2 bg-white p-6 rounded-xl shadow-lg flex flex-col justify-center transition-all duration-500">
+                    <h4 id="profileTitle" class="text-xl font-bold text-teal-700 mb-3">Client Profile</h4>
+                    <p id="profileDescription" class="text-slate-600 mb-4">Click on a segment in the chart to see detailed insights about their specific needs, motivations, and what they value most in a recovery service.</p>
+                    <ul id="profileList" class="space-y-2 text-slate-500 list-disc list-inside">
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="mb-16 scroll-mt-24">
+             <div class="text-center mb-12">
+                <h3 class="text-2xl md:text-3xl font-bold text-slate-800">Crafting the Service Offering</h3>
+                <p class="max-w-2xl mx-auto text-slate-600 mt-2">A successful RN Concierge business offers tiered packages to meet diverse client needs and budgets. This approach provides clear value propositions and simplifies the sales process, from essential support to all-inclusive luxury care.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="metric-card text-center">
+                    <h4 class="font-bold text-xl text-slate-800 mb-2">Essential Recovery</h4>
+                    <p class="font-bold text-teal-600 text-lg mb-4">($1,500 - $3,000)</p>
+                    <ul class="text-slate-600 space-y-2 text-left list-disc list-inside">
+                        <li>Pre-operative consultation</li>
+                        <li>Post-op transportation</li>
+                        <li>Medication management</li>
+                        <li>Vital signs monitoring (24-48h)</li>
+                        <li>Basic wound care</li>
+                    </ul>
+                </div>
+                <div class="metric-card text-center ring-2 ring-teal-500">
+                     <h4 class="font-bold text-xl text-slate-800 mb-2">Premium Comfort</h4>
+                    <p class="font-bold text-teal-600 text-lg mb-4">($3,500 - $7,000)</p>
+                    <ul class="text-slate-600 space-y-2 text-left list-disc list-inside">
+                        <li>All 'Essential' services</li>
+                        <li>Extended monitoring (72h+)</li>
+                        <li>Meal coordination/prep</li>
+                        <li>Light household assistance</li>
+                        <li>Follow-up appointment coordination</li>
+                        <li>Daily physician updates</li>
+                    </ul>
+                </div>
+                <div class="metric-card text-center">
+                     <h4 class="font-bold text-xl text-slate-800 mb-2">Elite All-Inclusive</h4>
+                    <p class="font-bold text-teal-600 text-lg mb-4">($8,000+)</p>
+                    <ul class="text-slate-600 space-y-2 text-left list-disc list-inside">
+                        <li>All 'Premium' services</li>
+                        <li>24/7 on-call RN for 1 week</li>
+                        <li>Coordination of ancillary services (e.g., massage, physical therapy)</li>
+                        <li>Luxury transport</li>
+                        <li>Family/caregiver support & education</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="financials" class="mb-16 scroll-mt-24">
+            <div class="text-center mb-12">
+                <h3 class="text-2xl md:text-3xl font-bold text-slate-800">Revenue Potential Modeling</h3>
+                <p class="max-w-2xl mx-auto text-slate-600 mt-2">The financial upside is substantial, even with a small number of clients. This interactive model demonstrates the potential monthly and annual revenue based on client volume. Adjust the slider to see how your earnings can scale.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <div class="max-w-2xl mx-auto mb-6">
+                    <label for="clientSlider" class="block font-medium text-slate-700 mb-2">Clients per Month: <span id="clientCount" class="font-bold text-teal-600">5</span></label>
+                    <input id="clientSlider" type="range" min="1" max="20" value="5" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                </div>
+                <div class="chart-container h-96 max-h-[450px]">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="strategy" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <h3 class="text-2xl md:text-3xl font-bold text-slate-800">Strategy for Success</h3>
+                <p class="max-w-2xl mx-auto text-slate-600 mt-2">Building a thriving practice requires more than clinical skill. It demands a strategic approach focusing on key business drivers while proactively mitigating potential risks inherent in this high-touch service industry.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h4 class="text-xl font-semibold text-slate-700 mb-4 text-center">Key Success Factors</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-3 text-2xl">✓</span>
+                            <div>
+                                <h5 class="font-semibold">Surgeon & Clinic Partnerships</h5>
+                                <p class="text-slate-500">Building a strong referral network is the most effective client acquisition channel.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                             <span class="text-green-500 mr-3 text-2xl">✓</span>
+                            <div>
+                                <h5 class="font-semibold">Impeccable Reputation & Discretion</h5>
+                                <p class="text-slate-500">Client trust is paramount. Word-of-mouth referrals depend on flawless service and confidentiality.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-3 text-2xl">✓</span>
+                            <div>
+                                <h5 class="font-semibold">Professional Online Presence</h5>
+                                <p class="text-slate-500">A high-quality website and social media presence validate premium positioning and attract discerning clients.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h4 class="text-xl font-semibold text-slate-700 mb-4 text-center">Challenges & Risk Mitigation</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-3 text-2xl">!</span>
+                            <div>
+                                <h5 class="font-semibold">Liability & Insurance</h5>
+                                <p class="text-slate-500">Secure comprehensive liability insurance. Maintain clear service boundaries and documentation.</p>
+                            </div>
+                        </li>
+                         <li class="flex items-start">
+                            <span class="text-red-500 mr-3 text-2xl">!</span>
+                            <div>
+                                <h5 class="font-semibold">Client Acquisition Pipeline</h5>
+                                <p class="text-slate-500">Diversify marketing efforts beyond referrals, including targeted digital ads and networking events.</p>
+                            </div>
+                        </li>
+                         <li class="flex items-start">
+                            <span class="text-red-500 mr-3 text-2xl">!</span>
+                            <div>
+                                <h5 class="font-semibold">Burnout and Scalability</h5>
+                                <p class="text-slate-500">Establish clear on-call hours and build a network of trusted RNs to assist with scaling the business.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-800 text-white mt-16">
+        <div class="container mx-auto px-6 py-4 text-center">
+            <p>&copy; 2025 Business Opportunity Analytics. For informational purposes only.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const smoothScroll = (targetId) => {
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            };
+
+            document.querySelectorAll('a.nav-link').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    smoothScroll(this.getAttribute('href'));
+                });
+            });
+
+            const mobileNav = document.getElementById('mobile-nav');
+            mobileNav.addEventListener('change', (e) => {
+                smoothScroll(e.target.value);
+            });
+            
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 90) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            const marketDriversData = {
+                labels: ['Cosmetic & Aesthetic', 'Orthopedic (e.g. Joint Replacement)', 'General & Elective', 'Cardiac & Specialized'],
+                datasets: [{
+                    label: 'Market Demand',
+                    data: [45, 30, 15, 10],
+                    backgroundColor: ['#14B8A6', '#2DD4BF', '#5EEAD4', '#99F6E4'],
+                    borderColor: '#f8f7f4',
+                    borderWidth: 4,
+                    hoverOffset: 4
+                }]
+            };
+
+            const marketDriversCtx = document.getElementById('marketDriversChart').getContext('2d');
+            new Chart(marketDriversCtx, {
+                type: 'doughnut',
+                data: marketDriversData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed + '%';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const clientProfileData = {
+                'Cosmetic Surgery Patient': {
+                    description: 'Often younger, tech-savvy, and highly value discretion and aesthetics. Recovery is focused on minimizing scarring, swelling, and achieving the best possible visual outcome.',
+                    points: ['High value on privacy.', 'Desire for comfort and luxury.', 'Needs include lymphatic drainage massage coordination.', 'Motivated by social/professional appearance.']
+                },
+                'Orthopedic Recovery Patient': {
+                    description: 'Typically older, focused on regaining mobility and managing pain effectively. They need significant physical assistance and coordination with physical therapists.',
+                    points: ['Pain management is primary concern.', 'Requires help with daily living activities.', 'Needs transportation to PT.', 'Motivated by return to independence.']
+                },
+                'Affluent/Executive Client': {
+                    description: 'This segment undergoes various procedures but shares a common need: minimizing downtime. They expect seamless, high-touch service that allows them to remain connected to work.',
+                    points: ['Expects 24/7 communication.', 'Requires coordination of business needs (WiFi, quiet space).', 'Values efficiency and time-saving.', 'Motivated by swift return to professional life.']
+                },
+                'Out-of-Town Patient': {
+                    description: 'Travels for a specific surgeon and lacks a local support system. They require comprehensive logistical support, from hotel arrangements to local navigation.',
+                    points: ['Needs full logistical wrap-around.', 'Feels vulnerable in an unfamiliar city.', 'Requires companionship and reassurance.', 'Motivated by access to top-tier surgeons.']
+                }
+            };
+            const clientSegmentsData = {
+                labels: ['Cosmetic Surgery Patient', 'Orthopedic Recovery Patient', 'Affluent/Executive Client', 'Out-of-Town Patient'],
+                datasets: [{
+                    label: 'Relative Market Size',
+                    data: [85, 70, 55, 40],
+                    backgroundColor: ['#14B8A6', '#2DD4BF', '#5EEAD4', '#99F6E4'],
+                    borderColor: '#f8f7f4',
+                    borderWidth: 2,
+                }]
+            };
+            const clientSegmentsCtx = document.getElementById('clientSegmentsChart').getContext('2d');
+            const clientSegmentsChart = new Chart(clientSegmentsCtx, {
+                type: 'bar',
+                data: clientSegmentsData,
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                           enabled: false,
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Relative Market Size Index'
+                            }
+                        }
+                    },
+                    onClick: (event, elements) => {
+                        if (elements.length > 0) {
+                            const index = elements[0].index;
+                            const label = clientSegmentsChart.data.labels[index];
+                            updateClientProfile(label);
+                        }
+                    },
+                     onHover: (event, chartElement) => {
+                        event.native.target.style.cursor = chartElement[0] ? 'pointer' : 'default';
+                    }
+                }
+            });
+
+            function updateClientProfile(segment) {
+                const data = clientProfileData[segment];
+                if (!data) return;
+
+                const titleEl = document.getElementById('profileTitle');
+                const descEl = document.getElementById('profileDescription');
+                const listEl = document.getElementById('profileList');
+                const profileCard = document.getElementById('clientProfile');
+                
+                profileCard.style.opacity = '0';
+                
+                setTimeout(() => {
+                    titleEl.textContent = segment;
+                    descEl.textContent = data.description;
+                    listEl.innerHTML = data.points.map(point => `<li>${point}</li>`).join('');
+                    profileCard.style.opacity = '1';
+                }, 300);
+            }
+
+            const clientSlider = document.getElementById('clientSlider');
+            const clientCountSpan = document.getElementById('clientCount');
+            const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+            let revenueChart;
+
+            function calculateRevenue(clients) {
+                const avgRevenuePerClient = 4500;
+                const essentialMix = 0.4;
+                const premiumMix = 0.5;
+                const eliteMix = 0.1;
+                
+                const essentialClients = Math.round(clients * essentialMix);
+                const premiumClients = Math.round(clients * premiumMix);
+                const eliteClients = Math.max(1, Math.round(clients * eliteMix)); 
+
+                const monthly = (essentialClients * 2250) + (premiumClients * 5250) + (eliteClients * 9000);
+                const annual = monthly * 12;
+
+                return { monthly, annual };
+            }
+
+            function updateRevenueChart(clients) {
+                const { monthly, annual } = calculateRevenue(clients);
+                
+                if (revenueChart) {
+                    revenueChart.data.datasets[0].data = [monthly, annual];
+                    revenueChart.update();
+                } else {
+                    revenueChart = new Chart(revenueCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: ['Projected Monthly Revenue', 'Projected Annual Revenue'],
+                            datasets: [{
+                                label: 'USD ($)',
+                                data: [monthly, annual],
+                                backgroundColor: ['#14B8A6', '#0F766E'],
+                                borderRadius: 5,
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(context) {
+                                            let label = context.dataset.label || '';
+                                            if (label) {
+                                                label += ': ';
+                                            }
+                                            if (context.parsed.y !== null) {
+                                                label += new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(context.parsed.y);
+                                            }
+                                            return label;
+                                        }
+                                    }
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: {
+                                        callback: function(value) {
+                                            return '$' + (value / 1000) + 'k';
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+
+            clientSlider.addEventListener('input', (e) => {
+                const clients = parseInt(e.target.value);
+                clientCountSpan.textContent = clients;
+                updateRevenueChart(clients);
+            });
+
+            updateRevenueChart(parseInt(clientSlider.value));
+            updateClientProfile('Cosmetic Surgery Patient');
+        });
+    </script>
+</body>
+</html>
+<!-- partial -->
+  
+</body>
+</html>
